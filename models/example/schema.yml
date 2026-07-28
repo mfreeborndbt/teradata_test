@@ -1,0 +1,69 @@
+version: 2
+
+models:
+    - name: my_first_dbt_model
+      description: "Small fake customer dimension used to test dbt models on Teradata"
+      columns:
+          - name: customer_id
+            description: "Synthetic customer identifier"
+            tests:
+                - unique
+                - not_null
+          - name: customer_name
+            description: "Synthetic customer name"
+            tests:
+                - not_null
+          - name: customer_type
+            description: "Simple customer segment for demo purposes"
+            tests:
+                - not_null
+
+    - name: my_second_dbt_model
+      description: "Small fake order fact table used to test refs, joins, and aggregations"
+      columns:
+          - name: order_id
+            description: "Synthetic order identifier"
+            tests:
+                - unique
+                - not_null
+          - name: customer_id
+            description: "Customer placing the synthetic order"
+            tests:
+                - not_null
+                - relationships:
+                    arguments:
+                        to: ref('my_first_dbt_model')
+                        field: customer_id
+          - name: status
+            description: "Synthetic order status"
+            tests:
+                - not_null
+          - name: amount
+            description: "Synthetic order amount"
+            tests:
+                - not_null
+
+    - name: customer_order_summary
+      description: "Customer-level order rollup built from the fake customer and order models"
+      columns:
+          - name: customer_id
+            description: "Synthetic customer identifier"
+            tests:
+                - unique
+                - not_null
+          - name: customer_name
+            description: "Synthetic customer name"
+            tests:
+                - not_null
+          - name: customer_type
+            description: "Simple customer segment for demo purposes"
+            tests:
+                - not_null
+          - name: total_orders
+            description: "Count of orders placed by the customer"
+            tests:
+                - not_null
+          - name: lifetime_value
+            description: "Total synthetic order amount for the customer"
+            tests:
+                - not_null
