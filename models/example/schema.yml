@@ -10,7 +10,7 @@ models:
                 - unique
                 - not_null
           - name: customer_name
-            description: "Synthetic customer name"
+            description: "Synthetic customer name for this model"
             tests:
                 - not_null
           - name: customer_type
